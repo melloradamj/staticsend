@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Contact</title>
+        <script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer
+        ></script>
+    </head>
+    <body>
+        <form id="contact">
+            <input name="name" placeholder="Your name" required />
+            <input
+                name="email"
+                type="email"
+                placeholder="Your email"
+                required
+            />
+            <textarea name="message" placeholder="Message" required></textarea>
+            <div
+                class="cf-turnstile"
+                data-sitekey="0x4AAAAAADHIvFHuT-N_ndCQ"
+            ></div>
+            <button type="submit">Send</button>
+        </form>
+        <p id="status"></p>
+
+        <script>
+            const WORKER_URL = "https://staticsend.mellorad.workers.dev";
+            const form = document.getElementById("contact");
+            const status = document.getElementById("status");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                status.textContent = "Sending…";
+                const data = Object.fromEntries(new FormData(form));
+                const res = await fetch(WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data),
+                });
+                if (res.ok) {
+                    status.textContent = "Thanks — message sent.";
+                    form.reset();
+                    if (window.turnstile) window.turnstile.reset();
+                } else {
+                    status.textContent = `Error: ${await res.text()}`;
+                }
+            });
+        </script>
+    </body>
+</html>

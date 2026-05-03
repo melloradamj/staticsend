@@ -1,0 +1,56 @@
+name = "staticsend"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Multi-tenant config. Each site gets its own entry. The `origin` MUST match the
+# browser's Origin header exactly (scheme + host, no path, no trailing slash).
+# `fromName` shows as the sender display name in the inbox (e.g. "Mellorad
+# Contact Form <noreply@…>"). Use `replyToField` to point at the form field
+# that holds the sender's email, so replies go to the visitor.
+[vars]
+AWS_REGION = "eu-west-2"
+SITES = """
+[
+  {
+    "id": "mellorad",
+    "origin": "https://mellorad.com",
+    "to": "adam@mellorad.com",
+    "from": "noreply@notifications.mellorad.com",
+    "fromName": "Mellorad Contact Form",
+    "subject": "New contact form submission",
+    "replyToField": "email"
+  },
+  {
+    "id": "taichiworcestershire",
+    "origin": "https://taichiworcestershire.com",
+    "to": "andy@taichiworcestershire.com",
+    "from": "noreply@notifications.mellorad.com",
+    "fromName": "Tai Chi Worcestershire Contact Form",
+    "subject": "New contact form submission",
+    "replyToField": "email"
+  },
+  {
+    "id": "achangeofmind",
+    "origin": "https://achangeofmind.co.uk",
+    "to": "ken.mcfadyen@sky.com",
+    "from": "noreply@notifications.mellorad.com",
+    "fromName": "A Change of Mind Contact Form",
+    "subject": "New contact form submission",
+    "replyToField": "email"
+  }
+]
+"""
+
+# Cloudflare's built-in rate limiter. Free plan supports this binding.
+# `namespace_id` is an arbitrary integer string scoped to your account; pick any
+# unique value. `limit` requests per `period` seconds (period must be 10 or 60).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Secrets — set with:
+#   wrangler secret put TURNSTILE_SECRET
+#   wrangler secret put AWS_ACCESS_KEY_ID
+#   wrangler secret put AWS_SECRET_ACCESS_KEY

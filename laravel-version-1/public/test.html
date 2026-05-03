@@ -1,0 +1,16 @@
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/gh/altcha-org/altcha/dist/altcha.min.js" async defer type="module"></script>
+    </head>
+    <body>
+        <form action="https://staticsend.test/api/contact" method="post">
+            <input type="text" name="key" value="123">
+            <input type="text" name="name" placeholder="Name">
+            <input type="email" name="email" placeholder="Email">
+            <input type="text" name="message" placeholder="Message">
+            <altcha-widget challengeurl="https://staticsend.test/api/altcha-challenge"></altcha-widget>
+
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+</html>
