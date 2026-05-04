@@ -24,7 +24,7 @@ SITES = """
   {
     "id": "taichiworcestershire",
     "origin": "https://taichiworcestershire.com",
-    "to": "adam@mellorad.com",
+    "to": "andy@taichiworcestershire.com",
     "from": "noreply@notifications.mellorad.com",
     "fromName": "Tai Chi Worcestershire Contact Form",
     "subject": "New contact form submission",
