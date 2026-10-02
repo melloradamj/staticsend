@@ -2,7 +2,7 @@ import { AwsClient } from 'aws4fetch';
 
 interface SiteConfig {
   id: string;
-  origin: string;
+  origin: string | string[];
   to: string;
   from: string;
   fromName?: string;
@@ -30,7 +30,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get('Origin') ?? '';
     const site = findSite(env, origin);
-    const corsHeaders = site ? buildCorsHeaders(site.origin) : {};
+    const corsHeaders = site ? buildCorsHeaders(origin) : {};
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders });
@@ -91,7 +91,7 @@ function findSite(env: Env, origin: string): SiteConfig | undefined {
     console.error('SITES env var is not valid JSON');
     return undefined;
   }
-  return sites.find((s) => s.origin === origin);
+  return sites.find((s) => [s.origin].flat().includes(origin));
 }
 
 function buildCorsHeaders(origin: string): Record<string, string> {

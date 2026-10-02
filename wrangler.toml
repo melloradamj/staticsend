@@ -5,6 +5,7 @@ workers_dev = true
 
 # Multi-tenant config. Each site gets its own entry. The `origin` MUST match the
 # browser's Origin header exactly (scheme + host, no path, no trailing slash).
+# Use a list for `origin` when a site is served from more than one host.
 # `fromName` shows as the sender display name in the inbox (e.g. "Mellorad
 # Contact Form <noreply@…>"). Use `replyToField` to point at the form field
 # that holds the sender's email, so replies go to the visitor.
@@ -32,7 +33,7 @@ SITES = """
   },
   {
     "id": "achangeofmind",
-    "origin": "https://achangeofmind.co.uk",
+    "origin": ["https://achangeofmind.co.uk", "https://www.achangeofmind.co.uk"],
     "to": "ken.mcfadyen@sky.com",
     "from": "noreply@notifications.mellorad.com",
     "fromName": "A Change of Mind Contact Form",
